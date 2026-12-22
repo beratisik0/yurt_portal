@@ -1,0 +1,130 @@
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb small">
+    <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+    <li class="breadcrumb-item"><a href="/soru-cevap">Soru - Cevap</a></li>
+    <li class="breadcrumb-item active" aria-current="page"><%= question.Title %></li>
+  </ol>
+</nav>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <!-- Soru Kartı -->
+    <div class="yp-card p-4 mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <div class="d-flex align-items-center gap-2">
+          <% if (question.IsApproved) { %>
+            <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle">
+              <i class="bi bi-check-circle me-1"></i>Onaylı Soru
+            </span>
+          <% } else { %>
+            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">
+              <i class="bi bi-hourglass-split me-1"></i>Admin Onayı Bekliyor
+            </span>
+          <% } %>
+        </div>
+        <small class="text-muted">
+          <i class="bi bi-clock me-1"></i><%= helpers.formatDateTR(question.CreatedAt, true) %>
+        </small>
+      </div>
+
+      <h1 class="h3 fw-bold mb-3"><%= question.Title %></h1>
+      <p class="lh-lg mb-4" style="white-space: pre-line;"><%= question.Body %></p>
+
+      <div class="d-flex align-items-center gap-2 pt-3 border-top small text-muted">
+        <i class="bi bi-person-circle fs-5 text-primary"></i>
+        <span>
+          <strong><%= question.author ? question.author.FullName : 'Öğrenci' %></strong>
+          <% if (question.author && question.author.RoomNumber) { %>
+            • Oda/Birim: <%= question.author.RoomNumber %>
+          <% } %>
+        </span>
+      </div>
+    </div>
+
+    <!-- Yanıtlar -->
+    <h2 class="h5 fw-bold mb-3">
+      <i class="bi bi-chat-left-text text-primary me-2"></i>Yanıtlar (<%= question.answers ? question.answers.length : 0 %>)
+    </h2>
+
+    <div class="d-grid gap-3 mb-4">
+      <% if (question.answers && question.answers.length > 0) { %>
+        <% question.answers.forEach(function(ans) { %>
+          <div class="<%= ans.IsOfficial ? 'yp-official-answer p-4' : 'yp-card p-4' %>">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <div class="d-flex align-items-center gap-2">
+                <strong class="text-dark">
+                  <%= ans.author ? ans.author.FullName : 'Kullanıcı' %>
+                </strong>
+                <% if (ans.author && ans.author.role) { %>
+                  <span class="badge <%= helpers.getRoleBadge(ans.author.role.RoleName) %>"><%= ans.author.role.RoleName %></span>
+                <% } %>
+                <% if (ans.IsOfficial) { %>
+                  <span class="badge bg-success text-white">
+                    <i class="bi bi-patch-check-fill me-1"></i>Resmi Yanıt
+                  </span>
+                <% } %>
+              </div>
+              <small class="text-muted"><%= helpers.formatDateTR(ans.CreatedAt, true) %></small>
+            </div>
+            <p class="mb-0 lh-base" style="white-space: pre-line;"><%= ans.Body %></p>
+          </div>
+        <% }); %>
+      <% } else { %>
+        <div class="yp-card p-4 text-center text-muted small">
+          Bu soruya henüz yanıt verilmemiş. İlk yanıtı siz yazabilirsiniz!
+        </div>
+      <% } %>
+    </div>
+
+    <!-- Yanıt Yazma Formu -->
+    <div class="yp-card p-4">
+      <h3 class="h5 fw-bold mb-3">
+        <i class="bi bi-reply-fill text-success me-2"></i>Yanıt Yaz
+      </h3>
+
+      <% if (currentUser) { %>
+        <% if (!question.IsApproved && !['Admin', 'Personel'].includes(currentUser.RoleName)) { %>
+          <div class="alert alert-warning small mb-0">
+            Bu soru henüz onay aşamasında olduğu için onaylandıktan sonra yanıt yazabilirsiniz.
+          </div>
+        <% } else { %>
+          <form action="/soru/<%= question.Slug %>/cevap" method="POST">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div class="mb-3">
+              <textarea name="body" rows="4" class="form-control" placeholder="Yanıtınızı buraya yazın..." required></textarea>
+            </div>
+            <% if (['Admin', 'Personel'].includes(currentUser.RoleName)) { %>
+              <div class="small text-success fw-semibold mb-3">
+                <i class="bi bi-patch-check-fill me-1"></i>Yetkili hesabınız nedeniyle bu yanıt otomatik olarak "Resmi Yanıt" etiketiyle yayınlanacaktır.
+              </div>
+            <% } %>
+            <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">
+              <i class="bi bi-send me-1"></i> Yanıtı Gönder
+            </button>
+          </form>
+        <% } %>
+      <% } else { %>
+        <p class="text-muted small mb-3">Yanıt yazabilmek için giriş yapmanız gerekmektedir.</p>
+        <a href="/giris?next=<%= encodeURIComponent('/soru/' + question.Slug) %>" class="btn btn-primary rounded-pill px-4">
+          <i class="bi bi-box-arrow-in-right me-1"></i> Giriş Yap
+        </a>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="yp-card p-4">
+      <h3 class="h6 fw-bold mb-2">
+        <i class="bi bi-shield-check text-primary me-2"></i>Forum Kuralları
+      </h3>
+      <ul class="small text-muted d-grid gap-2 ps-3 mb-3">
+        <li>Yurt işleyişi hakkında net ve saygılı bir dil kullanın.</li>
+        <li>Öğrencilerin sorduğu sorular yönetici onayından sonra yayına alınır.</li>
+        <li>Personel ve Admin yanıtları yeşil "Resmi Yanıt" rozeti ile öne çıkarılır.</li>
+      </ul>
+      <a href="/soru-cevap" class="btn btn-outline-secondary btn-sm w-100 rounded-pill">
+        <i class="bi bi-arrow-left me-1"></i> Tüm Sorulara Dön
+      </a>
+    </div>
+  </div>
+</div>

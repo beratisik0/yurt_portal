@@ -1,0 +1,105 @@
+<div class="row g-4">
+  <div class="col-lg-3">
+    <%- include('../partials/adminSidebar') %>
+  </div>
+
+  <div class="col-lg-9">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div>
+        <div class="yp-eyebrow">Yönetim Paneli</div>
+        <h1 class="h3 yp-section-title mb-1">Genel Bakış</h1>
+        <p class="text-muted small mb-0">Yurt portalı içeriklerini ve öğrenci taleplerini buradan yönetin.</p>
+      </div>
+      <span class="yp-online-pill"><span class="yp-pulse-dot"></span><span><strong data-online-count><%= onlineCount %></strong> çevrimiçi üye</span></span>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <% [
+        { label: 'Duyurular', value: stats.announcementCount, icon: 'bi-megaphone', tone: 'blue' },
+        { label: 'Yemek Menüsü', value: stats.mealCount, icon: 'bi-egg-fried', tone: 'amber' },
+        { label: 'Onay Bekleyen', value: stats.pendingQuestionCount, icon: 'bi-hourglass-split', tone: 'rose' },
+        { label: 'Kullanıcı', value: stats.userCount, icon: 'bi-people', tone: 'emerald' },
+        { label: 'Albüm', value: stats.albumCount, icon: 'bi-collection', tone: 'blue' },
+        { label: 'Fotoğraf', value: stats.photoCount, icon: 'bi-image', tone: 'amber' },
+        { label: 'Toplam Soru', value: stats.totalQuestionCount, icon: 'bi-chat-square-text', tone: 'emerald' },
+        { label: 'Tekil Ziyaretçi', value: stats.visitorCount, icon: 'bi-globe2', tone: 'rose' }
+      ].forEach(function(s) { %>
+        <div class="col-6 col-xl-3">
+          <div class="yp-card yp-stat-card h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="yp-stat-label"><%= s.label %></span>
+              <span class="yp-icon-box yp-icon-<%= s.tone %>" style="width: 34px; height: 34px; font-size: 0.95rem;"><i class="bi <%= s.icon %>"></i></span>
+            </div>
+            <div class="yp-stat-value"><%= s.value %></div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="yp-card p-4 h-100">
+          <h2 class="h5 yp-section-title mb-3">Hızlı İşlemler</h2>
+          <div class="list-group list-group-flush">
+            <a href="/yonetim/duyurular" class="list-group-item list-group-item-action d-flex align-items-center gap-3 px-0 py-3 border-0 bg-transparent">
+              <span class="yp-icon-box yp-icon-blue"><i class="bi bi-plus-lg"></i></span>
+              <span class="flex-grow-1"><span class="fw-semibold d-block text-dark">Yeni Duyuru Yayınla</span><span class="small text-muted">Çarşaf değişimi, etkinlik veya genel duyuru</span></span>
+              <i class="bi bi-chevron-right text-muted"></i>
+            </a>
+            <a href="/yonetim/yemekler" class="list-group-item list-group-item-action d-flex align-items-center gap-3 px-0 py-3 border-0 bg-transparent">
+              <span class="yp-icon-box yp-icon-amber"><i class="bi bi-calendar-plus"></i></span>
+              <span class="flex-grow-1"><span class="fw-semibold d-block text-dark">Yemek Menüsü Gir</span><span class="small text-muted">Günlük veya haftalık menü planla</span></span>
+              <i class="bi bi-chevron-right text-muted"></i>
+            </a>
+            <a href="/yonetim/sorular" class="list-group-item list-group-item-action d-flex align-items-center gap-3 px-0 py-3 border-0 bg-transparent">
+              <span class="yp-icon-box yp-icon-emerald"><i class="bi bi-patch-check"></i></span>
+              <span class="flex-grow-1"><span class="fw-semibold d-block text-dark">Soruları Yanıtla</span><span class="small text-muted">Öğrenci sorularına resmi yanıt ver</span></span>
+              <i class="bi bi-chevron-right text-muted"></i>
+            </a>
+            <% if (currentUser.RoleName === 'Admin') { %>
+              <a href="/yonetim/galeri" class="list-group-item list-group-item-action d-flex align-items-center gap-3 px-0 py-3 border-0 bg-transparent">
+                <span class="yp-icon-box yp-icon-blue"><i class="bi bi-upload"></i></span>
+                <span class="flex-grow-1"><span class="fw-semibold d-block text-dark">Fotoğraf Yükle</span><span class="small text-muted">Galeri albümlerini düzenle</span></span>
+                <i class="bi bi-chevron-right text-muted"></i>
+              </a>
+              <a href="/yonetim/kullanicilar" class="list-group-item list-group-item-action d-flex align-items-center gap-3 px-0 py-3 border-0 bg-transparent">
+                <span class="yp-icon-box yp-icon-rose"><i class="bi bi-person-gear"></i></span>
+                <span class="flex-grow-1"><span class="fw-semibold d-block text-dark">Kullanıcı Rolleri</span><span class="small text-muted">Yetki ve rol atamalarını yönet</span></span>
+                <i class="bi bi-chevron-right text-muted"></i>
+              </a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="yp-card p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 yp-section-title mb-0">Onay Bekleyen Sorular</h2>
+            <a href="/yonetim/sorular" class="yp-section-link">Tümü <i class="bi bi-arrow-right"></i></a>
+          </div>
+          <% if (pendingQuestions && pendingQuestions.length > 0) { %>
+            <div class="d-grid gap-2">
+              <% pendingQuestions.forEach(function(q) { %>
+                <a href="/yonetim/sorular" class="d-flex gap-3 align-items-start p-3 rounded-3 text-decoration-none border" style="background: var(--yp-surface-subtle);">
+                  <span class="yp-pulse-dot mt-2" style="background: var(--yp-gold); animation: none;"></span>
+                  <span>
+                    <span class="fw-semibold small text-dark d-block"><%= q.Title %></span>
+                    <span class="text-muted" style="font-size: 0.78rem;">
+                      <%= q.author ? q.author.FullName : 'Öğrenci' %> · <%= helpers.formatDateTR(q.CreatedAt, true) %>
+                    </span>
+                  </span>
+                </a>
+              <% }); %>
+            </div>
+          <% } else { %>
+            <div class="text-center py-4">
+              <span class="yp-icon-box yp-icon-emerald mb-2"><i class="bi bi-check2-all"></i></span>
+              <p class="text-muted small mb-0">Onay bekleyen yeni soru bulunmuyor.</p>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

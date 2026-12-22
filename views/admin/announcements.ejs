@@ -1,0 +1,129 @@
+<div class="row g-4">
+  <div class="col-lg-3">
+    <%- include('../partials/adminSidebar') %>
+  </div>
+
+  <div class="col-lg-9">
+    <div class="yp-card p-4 mb-4">
+      <h1 class="h4 fw-bold mb-3">
+        <i class="bi bi-megaphone-fill text-primary me-2"></i>
+        <%= editItem ? 'Duyuruyu Düzenle' : 'Yeni Duyuru / Etkinlik Yayınla' %>
+      </h1>
+
+      <%
+        const formAction = editItem
+          ? `/yonetim/duyurular/${editItem.Id}/guncelle?_csrf=${encodeURIComponent(csrfToken)}`
+          : `/yonetim/duyurular?_csrf=${encodeURIComponent(csrfToken)}`;
+        let eventDateVal = '';
+        if (editItem && editItem.EventDate) {
+          const dt = new Date(editItem.EventDate);
+          const pad = (n) => String(n).padStart(2, '0');
+          eventDateVal = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+        }
+      %>
+
+      <form action="<%= formAction %>" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-7">
+            <label for="title" class="form-label fw-semibold small">Duyuru Başlığı</label>
+            <input type="text" class="form-control" id="title" name="title" value="<%= editItem ? editItem.Title : '' %>" placeholder="Örn: A Blok Çarşaf Değişim Saatleri" required>
+          </div>
+          <div class="col-md-5">
+            <label for="category" class="form-label fw-semibold small">Kategori</label>
+            <select class="form-select" id="category" name="category" required>
+              <option value="Çarşaf Değişimi" <%= editItem && editItem.Category === 'Çarşaf Değişimi' ? 'selected' : '' %>>Çarşaf Değişimi</option>
+              <option value="Maç & Etkinlik" <%= editItem && editItem.Category === 'Maç & Etkinlik' ? 'selected' : '' %>>Maç &amp; Etkinlik</option>
+              <option value="Genel Duyuru" <%= !editItem || editItem.Category === 'Genel Duyuru' ? 'selected' : '' %>>Genel Duyuru</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label for="eventDate" class="form-label fw-semibold small">Etkinlik / Program Tarihi (Opsiyonel)</label>
+            <input type="datetime-local" class="form-control" id="eventDate" name="eventDate" value="<%= eventDateVal %>">
+          </div>
+          <div class="col-md-6">
+            <label for="image" class="form-label fw-semibold small">Kapak Görseli (Bilgisayardan Yükle - JPG/PNG/WEBP)</label>
+            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+            <div class="form-text">Görseller <code>/images/haber_imaj/</code> klasörüne kaydedilir.</div>
+            <% if (editItem && editItem.ImageUrl) { %>
+              <div class="d-flex align-items-center gap-2 mt-2 p-2 rounded border bg-light">
+                <img src="<%= editItem.ImageUrl %>" alt="<%= editItem.Title %>" class="rounded" style="width: 56px; height: 40px; object-fit: cover;">
+                <span class="small text-muted text-truncate">Mevcut: <code><%= editItem.ImageUrl %></code></span>
+              </div>
+            <% } %>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="content" class="form-label fw-semibold small">Duyuru İçeriği</label>
+          <textarea class="form-control" id="content" name="content" rows="4" required><%= editItem ? editItem.Content : '' %></textarea>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">
+            <i class="bi bi-check2-circle me-1"></i><%= editItem ? 'Değişiklikleri Kaydet' : 'Duyuruyu Yayınla' %>
+          </button>
+          <% if (editItem) { %>
+            <a href="/yonetim/duyurular" class="btn btn-outline-secondary rounded-pill px-4">İptal</a>
+          <% } %>
+        </div>
+      </form>
+    </div>
+
+    <div class="yp-card p-4">
+      <h2 class="h5 fw-bold mb-3">Kayıtlı Duyurular (<%= announcements.length %>)</h2>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle small">
+          <thead class="table-light">
+            <tr>
+              <th style="width: 72px;">Görsel</th>
+              <th>Başlık &amp; Slug</th>
+              <th>Kategori</th>
+              <th>Yazar</th>
+              <th>Tarih</th>
+              <th class="text-end">İşlemler</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% announcements.forEach(function(item) { %>
+              <% const badge = helpers.getCategoryBadge(item.Category); %>
+              <tr>
+                <td>
+                  <img src="<%= item.ImageUrl || '/images/haber_imaj/genel-duyuru.svg' %>" alt="<%= item.Title %>" class="rounded border" style="width: 60px; height: 42px; object-fit: cover;">
+                </td>
+                <td>
+                  <a href="/duyuru/<%= item.Slug %>" target="_blank" class="fw-semibold text-decoration-none text-dark">
+                    <%= item.Title %>
+                  </a>
+                  <div class="text-muted" style="font-size: 0.75rem;">/duyuru/<%= item.Slug %></div>
+                </td>
+                <td><span class="badge border <%= badge.bg %>"><%= item.Category %></span></td>
+                <td><%= item.author ? item.author.FullName : '-' %></td>
+                <td><%= helpers.formatShortDateTR(item.CreatedAt) %></td>
+                <td class="text-end">
+                  <div class="d-inline-flex gap-1">
+                    <a href="/yonetim/duyurular?duzenle=<%= item.Id %>" class="btn btn-sm btn-outline-primary" title="Düzenle">
+                      <i class="bi bi-pencil"></i>
+                    </a>
+                    <% if (currentUser.RoleName === 'Admin') { %>
+                      <form action="/yonetim/duyurular/<%= item.Id %>/sil" method="POST" onsubmit="return confirm('Bu duyuruyu silmek istediğinize emin misiniz?');">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Sil">
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </form>
+                    <% } %>
+                  </div>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

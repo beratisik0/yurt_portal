@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.5" fill="#4338ca" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)"/>
+  <rect width="800" height="520" fill="url(#dots)"/>
+  
+      <rect x="220" y="150" width="170" height="220" rx="16" fill="#ffffff" fill-opacity="0.75"/>
+      <rect x="410" y="150" width="170" height="220" rx="16" fill="#ffffff" fill-opacity="0.62"/>
+      <line x1="252" y1="205" x2="358" y2="205" stroke="#4338ca" stroke-opacity="0.45" stroke-width="8" stroke-linecap="round"/>
+      <line x1="252" y1="238" x2="342" y2="238" stroke="#4338ca" stroke-opacity="0.28" stroke-width="8" stroke-linecap="round"/>
+      <line x1="252" y1="271" x2="350" y2="271" stroke="#4338ca" stroke-opacity="0.28" stroke-width="8" stroke-linecap="round"/>
+      <line x1="442" y1="205" x2="548" y2="205" stroke="#4338ca" stroke-opacity="0.45" stroke-width="8" stroke-linecap="round"/>
+      <line x1="442" y1="238" x2="532" y2="238" stroke="#4338ca" stroke-opacity="0.28" stroke-width="8" stroke-linecap="round"/>
+      <line x1="442" y1="271" x2="518" y2="271" stroke="#4338ca" stroke-opacity="0.28" stroke-width="8" stroke-linecap="round"/>
+    
+</svg>

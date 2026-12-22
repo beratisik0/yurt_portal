@@ -1,0 +1,62 @@
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 yp-section-title mb-1">Duyurular &amp; Etkinlikler</h1>
+    <p class="text-secondary small mb-0">Çarşaf değişimi, ortak salon maç geceleri ve yurt duyuruları</p>
+  </div>
+
+  <form action="/duyurular" method="GET" class="d-flex gap-2">
+    <% if (selectedCategory) { %>
+      <input type="hidden" name="kategori" value="<%= selectedCategory %>">
+    <% } %>
+    <input type="search" name="q" value="<%= searchQuery %>" class="form-control form-control-sm" placeholder="Duyuru ara...">
+    <button type="submit" class="btn btn-primary btn-sm px-3">Ara</button>
+  </form>
+</div>
+
+<!-- Kategori Filtreleri -->
+<div class="d-flex flex-wrap gap-2 mb-4">
+  <a href="/duyurular" class="btn btn-sm px-3 <%= !selectedCategory ? 'btn-primary' : 'btn-outline-secondary bg-white' %>">
+    Tümü
+  </a>
+  <% categories.forEach(function(cat) { %>
+    <a href="/duyurular?kategori=<%= encodeURIComponent(cat) %>" class="btn btn-sm px-3 <%= selectedCategory === cat ? 'btn-primary' : 'btn-outline-secondary bg-white' %>">
+      <%= cat %>
+    </a>
+  <% }); %>
+</div>
+
+<% if (announcements && announcements.length > 0) { %>
+  <div class="row g-4">
+    <% announcements.forEach(function(item) { %>
+      <% const badge = helpers.getCategoryBadge(item.Category); %>
+      <div class="col-md-6 col-lg-4">
+        <div class="yp-card yp-card-hover overflow-hidden h-100 d-flex flex-column">
+          <img src="<%= item.ImageUrl || '/images/haber_imaj/genel-duyuru.svg' %>" alt="<%= item.Title %>" class="yp-cover-img">
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+              <span class="badge border <%= badge.bg %>"><%= item.Category %></span>
+              <small class="text-muted"><%= helpers.formatShortDateTR(item.CreatedAt) %></small>
+            </div>
+            <h2 class="h6 fw-bold mb-2">
+              <a href="/duyuru/<%= item.Slug %>" class="text-decoration-none text-dark stretched-link">
+                <%= item.Title %>
+              </a>
+            </h2>
+            <p class="text-secondary small mb-0 flex-grow-1">
+              <%= item.Content.length > 115 ? item.Content.slice(0, 115) + '...' : item.Content %>
+            </p>
+            <% if (item.EventDate) { %>
+              <div class="small text-primary fw-medium pt-3 mt-3 border-top">
+                <i class="bi bi-calendar-event me-1"></i><%= helpers.formatDateTR(item.EventDate, true) %>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+<% } else { %>
+  <div class="yp-card p-5 text-center text-muted">
+    Aradığınız kritere uygun duyuru bulunamadı.
+  </div>
+<% } %>

@@ -1,0 +1,17 @@
+<% if (flashMessages && flashMessages.length > 0) { %>
+  <div class="mb-3">
+    <% flashMessages.forEach(function(item) { %>
+      <%
+        let iconClass = 'bi-info-circle-fill';
+        if (item.type === 'success') iconClass = 'bi-check-circle-fill';
+        else if (item.type === 'danger') iconClass = 'bi-exclamation-triangle-fill';
+        else if (item.type === 'warning') iconClass = 'bi-exclamation-circle-fill';
+      %>
+      <div class="alert alert-<%= item.type %> alert-dismissible fade show shadow-sm border-0 rounded-3 d-flex align-items-center gap-2" role="alert">
+        <i class="bi <%= iconClass %> fs-5"></i>
+        <div class="fw-medium"><%= item.message %></div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+      </div>
+    <% }); %>
+  </div>
+<% } %>

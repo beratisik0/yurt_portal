@@ -1,0 +1,151 @@
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 yp-section-title mb-1">Yemek Programı</h1>
+    <p class="text-secondary small mb-0">Günlük ve haftalık kahvaltı &amp; akşam yemeği menüleri</p>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2">
+    <a href="/yemek-programi?tarih=<%= prevWeekStr %>" class="btn btn-outline-secondary bg-white btn-sm px-3">
+      <i class="bi bi-chevron-left me-1"></i>Önceki Hafta
+    </a>
+    <a href="/yemek-programi" class="btn btn-primary btn-sm px-3">
+      Bugün
+    </a>
+    <a href="/yemek-programi?tarih=<%= nextWeekStr %>" class="btn btn-outline-secondary bg-white btn-sm px-3">
+      Sonraki Hafta<i class="bi bi-chevron-right ms-1"></i>
+    </a>
+  </div>
+</div>
+
+<!-- Günün Menüsü -->
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h5 yp-section-title mb-0">Günün Menüsü</h2>
+    <span class="small text-muted"><%= helpers.formatDateTR(todayStr) %></span>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="yp-card yp-card-accent-amber p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
+          <div class="d-flex align-items-center gap-2">
+            <span class="yp-icon-box yp-icon-amber"><i class="bi bi-sunrise-fill"></i></span>
+            <span class="fw-bold text-dark">Kahvaltı</span>
+          </div>
+          <% if (todayBreakfast) { %>
+            <span class="badge bg-light text-secondary border fw-medium"><%= todayBreakfast.Calories %> kcal</span>
+          <% } %>
+        </div>
+        <% if (todayBreakfast) { %>
+          <dl class="row mb-0 small g-2">
+            <dt class="col-4 text-muted fw-medium">Çorba</dt>
+            <dd class="col-8 mb-0 text-dark fw-semibold"><%= todayBreakfast.Soup %></dd>
+            <dt class="col-4 text-muted fw-medium">Ana Çeşit</dt>
+            <dd class="col-8 mb-0 text-dark fw-semibold"><%= todayBreakfast.MainDish %></dd>
+            <dt class="col-4 text-muted fw-medium">Eşlikçi</dt>
+            <dd class="col-8 mb-0 text-dark fw-semibold"><%= todayBreakfast.SideDish %></dd>
+            <dt class="col-4 text-muted fw-medium">Meyve / İçecek</dt>
+            <dd class="col-8 mb-0 text-dark fw-semibold"><%= todayBreakfast.DessertOrFruit %></dd>
+          </dl>
+        <% } else { %>
+          <p class="text-muted small mb-0">Bugün için kahvaltı kaydı girilmemiş.</p>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="yp-card yp-card-accent-blue p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
+          <div class="d-flex align-items-center gap-2">
+            <span class="yp-icon-box yp-icon-blue"><i class="bi bi-moon-stars-fill"></i></span>
+            <span class="fw-bold text-dark">Akşam Yemeği</span>
+          </div>
+          <% if (todayDinner) { %>
+            <span class="badge bg-light text-secondary border fw-medium"><%= todayDinner.Calories %> kcal</span>
+          <% } %>
+        </div>
+        <% if (todayDinner) { %>
+          <dl class="row mb-0 small g-2">
+            <dt class="col-4 text-muted fw-medium">Çorba</dt>
+            <dd class="col-8 mb-0 text-dark fw-semibold"><%= todayDinner.Soup %></dd>
+            <dt class="col-4 text-muted fw-medium">Ana Yemek</dt>
+            <dd class="col-8 mb-0 text-dark fw-semibold"><%= todayDinner.MainDish %></dd>
+            <dt class="col-4 text-muted fw-medium">Yardımcı</dt>
+            <dd class="col-8 mb-0 text-dark fw-semibold"><%= todayDinner.SideDish %></dd>
+            <dt class="col-4 text-muted fw-medium">Tatlı / Meyve</dt>
+            <dd class="col-8 mb-0 text-dark fw-semibold"><%= todayDinner.DessertOrFruit %></dd>
+          </dl>
+        <% } else { %>
+          <p class="text-muted small mb-0">Bugün için akşam yemeği kaydı girilmemiş.</p>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Haftalık Liste -->
+<section>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h5 yp-section-title mb-0">Haftalık Yemek Listesi</h2>
+    <span class="small text-muted"><%= startParam %> — <%= endDateStr %></span>
+  </div>
+
+  <div class="d-grid gap-3">
+    <% Object.keys(groupedByDate).forEach(function(dateKey) { %>
+      <% const dayMeals = groupedByDate[dateKey]; %>
+      <% const isToday = dateKey === todayStr; %>
+      <div class="yp-card p-4 <%= isToday ? 'yp-card-accent-blue' : '' %>">
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+          <h3 class="h6 fw-bold mb-0"><%= helpers.formatDateTR(dateKey) %></h3>
+          <% if (isToday) { %>
+            <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle">Bugün</span>
+          <% } %>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="bg-light bg-opacity-75 border rounded-3 p-3 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-semibold small text-dark"><i class="bi bi-sunrise text-warning me-1"></i>Kahvaltı</span>
+                <% if (dayMeals.breakfast) { %>
+                  <span class="small text-muted"><%= dayMeals.breakfast.Calories %> kcal</span>
+                <% } %>
+              </div>
+              <% if (dayMeals.breakfast) { %>
+                <div class="small text-secondary d-grid gap-1">
+                  <div><strong class="text-dark">Çorba:</strong> <%= dayMeals.breakfast.Soup %></div>
+                  <div><strong class="text-dark">Ana Çeşit:</strong> <%= dayMeals.breakfast.MainDish %></div>
+                  <div><strong class="text-dark">Eşlikçi:</strong> <%= dayMeals.breakfast.SideDish %></div>
+                  <div><strong class="text-dark">Meyve/İçecek:</strong> <%= dayMeals.breakfast.DessertOrFruit %></div>
+                </div>
+              <% } else { %>
+                <p class="small text-muted mb-0">Menü bilgisi girilmedi.</p>
+              <% } %>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="bg-light bg-opacity-75 border rounded-3 p-3 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-semibold small text-dark"><i class="bi bi-moon-stars text-primary me-1"></i>Akşam Yemeği</span>
+                <% if (dayMeals.dinner) { %>
+                  <span class="small text-muted"><%= dayMeals.dinner.Calories %> kcal</span>
+                <% } %>
+              </div>
+              <% if (dayMeals.dinner) { %>
+                <div class="small text-secondary d-grid gap-1">
+                  <div><strong class="text-dark">Çorba:</strong> <%= dayMeals.dinner.Soup %></div>
+                  <div><strong class="text-dark">Ana Yemek:</strong> <%= dayMeals.dinner.MainDish %></div>
+                  <div><strong class="text-dark">Yardımcı:</strong> <%= dayMeals.dinner.SideDish %></div>
+                  <div><strong class="text-dark">Tatlı/Meyve:</strong> <%= dayMeals.dinner.DessertOrFruit %></div>
+                </div>
+              <% } else { %>
+                <p class="small text-muted mb-0">Menü bilgisi girilmedi.</p>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+</section>

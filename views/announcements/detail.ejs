@@ -1,0 +1,62 @@
+<% const badge = helpers.getCategoryBadge(announcement.Category); %>
+
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb small">
+    <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+    <li class="breadcrumb-item"><a href="/duyurular">Duyurular</a></li>
+    <li class="breadcrumb-item active" aria-current="page"><%= announcement.Title %></li>
+  </ol>
+</nav>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <article class="yp-card overflow-hidden">
+      <img src="<%= announcement.ImageUrl || '/images/haber_imaj/genel-duyuru.svg' %>" alt="<%= announcement.Title %>" class="w-100" style="max-height: 360px; object-fit: cover;">
+      <div class="p-4 p-md-5">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+          <span class="badge border <%= badge.bg %> fs-6 px-3 py-2">
+            <i class="bi <%= badge.icon %> me-1"></i><%= announcement.Category %>
+          </span>
+          <% if (announcement.EventDate) { %>
+            <span class="badge bg-light text-dark border px-3 py-2">
+              <i class="bi bi-calendar-event text-primary me-1"></i>Etkinlik / Program: <%= helpers.formatDateTR(announcement.EventDate, true) %>
+            </span>
+          <% } %>
+        </div>
+
+        <h1 class="h2 fw-bold mb-3"><%= announcement.Title %></h1>
+
+        <div class="d-flex flex-wrap gap-3 text-muted small pb-3 mb-4 border-bottom">
+          <span><i class="bi bi-person-badge me-1"></i>Yayınlayan: <strong><%= announcement.author ? announcement.author.FullName : 'Yurt İdaresi' %></strong></span>
+          <span><i class="bi bi-clock me-1"></i><%= helpers.formatDateTR(announcement.CreatedAt, true) %></span>
+        </div>
+
+        <div class="fs-6 lh-lg" style="white-space: pre-line;"><%= announcement.Content %></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="yp-card p-4 mb-4">
+      <h2 class="h5 fw-bold mb-3">
+        <i class="bi bi-collection me-2 text-primary"></i>Benzer Duyurular
+      </h2>
+      <% if (related && related.length > 0) { %>
+        <div class="d-grid gap-3">
+          <% related.forEach(function(item) { %>
+            <a href="/duyuru/<%= item.Slug %>" class="text-decoration-none border rounded-3 p-3 d-block text-dark bg-light-subtle">
+              <div class="fw-semibold mb-1"><%= item.Title %></div>
+              <small class="text-muted"><i class="bi bi-calendar3 me-1"></i><%= helpers.formatDateTR(item.CreatedAt) %></small>
+            </a>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <p class="text-muted small mb-0">Bu kategoride başka duyuru bulunmuyor.</p>
+      <% } %>
+    </div>
+
+    <a href="/duyurular" class="btn btn-outline-primary w-100 rounded-pill">
+      <i class="bi bi-arrow-left me-1"></i> Tüm Duyurulara Dön
+    </a>
+  </div>
+</div>

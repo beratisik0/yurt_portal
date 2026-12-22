@@ -1,0 +1,279 @@
+<!-- Hero -->
+<section class="yp-hero mb-5">
+  <div class="p-4 p-md-5">
+    <div class="row align-items-center g-5 py-lg-3">
+      <div class="col-lg-7">
+        <span class="yp-hero-eyebrow mb-4">Öğrenci Yurdu Bilgi Sistemi</span>
+        <h1 class="yp-hero-title mb-4">
+          Yurt yaşamını<br><em>tek bir yerden</em> yönetin.
+        </h1>
+        <p class="yp-hero-lead mb-4 pb-1">
+          Günlük yemek listeleri, kat bazlı çarşaf değişim programları, ortak salon etkinlikleri ve yurt içi soru-cevap merkezi — sade, hızlı ve güvenilir bir arayüzde.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="/yemek-programi" class="btn btn-gold btn-lg">
+            <i class="bi bi-calendar3-week me-2"></i>Yemek Programı
+          </a>
+          <a href="/duyurular" class="btn btn-outline-light btn-lg">
+            Tüm Duyurular <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="yp-hero-glass p-4">
+          <div class="d-flex justify-content-between align-items-baseline pb-2">
+            <span class="yp-hero-eyebrow" style="font-size: 0.66rem;">Bugün Yurtta</span>
+            <span class="small" style="color: rgba(255,255,255,0.55);"><%= helpers.formatDateTR(todayStr) %></span>
+          </div>
+
+          <div class="yp-hero-row">
+            <span style="color: rgba(255,255,255,0.7);"><i class="bi bi-sunrise me-2" style="color: var(--yp-gold-bright);"></i>Kahvaltı Servisi</span>
+            <span class="fw-semibold text-white">07:00 – 10:00</span>
+          </div>
+          <div class="yp-hero-row">
+            <span style="color: rgba(255,255,255,0.7);"><i class="bi bi-moon-stars me-2" style="color: #9db8e8;"></i>Akşam Yemeği</span>
+            <span class="fw-semibold text-white">17:30 – 21:00</span>
+          </div>
+          <% if (linenAnnouncements && linenAnnouncements.length > 0) { %>
+            <div class="yp-hero-row d-block">
+              <div class="small mb-1" style="color: rgba(255,255,255,0.5);">Yaklaşan Çarşaf Değişimi</div>
+              <a href="/duyuru/<%= linenAnnouncements[0].Slug %>" class="fw-semibold text-white text-decoration-none d-flex justify-content-between align-items-center">
+                <span class="text-truncate me-2"><%= linenAnnouncements[0].Title %></span>
+                <i class="bi bi-arrow-up-right" style="color: var(--yp-gold-bright);"></i>
+              </a>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="yp-hero-stats px-4 px-md-5 py-4">
+    <div class="row g-4 text-center text-md-start">
+      <div class="col-6 col-md-3">
+        <div class="yp-hero-stat-value"><%= totalVisitors %></div>
+        <div class="yp-hero-stat-label">Tekil Ziyaretçi</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="yp-hero-stat-value d-flex align-items-center gap-2 justify-content-center justify-content-md-start">
+          <span class="yp-pulse-dot"></span><span data-online-count><%= onlineCount %></span>
+        </div>
+        <div class="yp-hero-stat-label">Çevrimiçi Üye</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="yp-hero-stat-value"><%= upcomingEvents ? upcomingEvents.length : 0 %></div>
+        <div class="yp-hero-stat-label">Yaklaşan Etkinlik</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="yp-hero-stat-value"><%= albums ? albums.length : 0 %></div>
+        <div class="yp-hero-stat-label">Galeri Albümü</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Günün Yemek Programı -->
+<section class="mb-5 pb-2">
+  <div class="d-flex justify-content-between align-items-end mb-4">
+    <div>
+      <div class="yp-eyebrow">Yemekhane · <%= helpers.formatDateTR(todayStr) %></div>
+      <h2 class="h4 yp-section-title mb-0">Günün Yemek Programı</h2>
+    </div>
+    <a href="/yemek-programi" class="yp-section-link">
+      Haftalık Menü <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+
+  <div class="row g-4">
+    <% [
+      { item: breakfast, title: 'Kahvaltı', time: '07:00 – 10:00', icon: 'bi-sunrise-fill', tone: 'amber', labels: ['Çorba', 'Ana Çeşit', 'Eşlikçi', 'İçecek / Meyve'], empty: 'Bugün için kahvaltı menüsü girilmedi.' },
+      { item: dinner, title: 'Akşam Yemeği', time: '17:30 – 21:00', icon: 'bi-moon-stars-fill', tone: 'blue', labels: ['Çorba', 'Ana Yemek', 'Yardımcı', 'Tatlı / Meyve'], empty: 'Bugün için akşam yemeği menüsü girilmedi.' }
+    ].forEach(function(m) { %>
+      <div class="col-md-6">
+        <div class="yp-card yp-card-accent-<%= m.tone %> p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center pb-3 mb-2">
+            <div class="d-flex align-items-center gap-3">
+              <span class="yp-icon-box yp-icon-<%= m.tone %>"><i class="bi <%= m.icon %>"></i></span>
+              <div>
+                <div class="fw-semibold text-dark" style="font-size: 1.05rem;"><%= m.title %></div>
+                <div class="small text-muted"><i class="bi bi-clock me-1"></i><%= m.time %></div>
+              </div>
+            </div>
+            <% if (m.item) { %>
+              <span class="badge bg-light text-secondary border"><%= m.item.Calories %> kcal</span>
+            <% } %>
+          </div>
+          <% if (m.item) { %>
+            <dl class="row mb-0 small">
+              <dt class="col-5"><%= m.labels[0] %></dt>
+              <dd class="col-7 mb-0 text-dark fw-medium"><%= m.item.Soup %></dd>
+              <dt class="col-5"><%= m.labels[1] %></dt>
+              <dd class="col-7 mb-0 text-dark fw-medium"><%= m.item.MainDish %></dd>
+              <dt class="col-5"><%= m.labels[2] %></dt>
+              <dd class="col-7 mb-0 text-dark fw-medium"><%= m.item.SideDish %></dd>
+              <dt class="col-5"><%= m.labels[3] %></dt>
+              <dd class="col-7 mb-0 text-dark fw-medium"><%= m.item.DessertOrFruit %></dd>
+            </dl>
+          <% } else { %>
+            <p class="text-muted small mb-0 pt-2"><%= m.empty %></p>
+          <% } %>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+</section>
+
+<!-- Yaklaşan Maç & Etkinlikler -->
+<section class="mb-5 pb-2">
+  <div class="d-flex justify-content-between align-items-end mb-4">
+    <div>
+      <div class="yp-eyebrow">Ortak Salon</div>
+      <h2 class="h4 yp-section-title mb-0">Yaklaşan Maç &amp; Etkinlikler</h2>
+    </div>
+    <a href="/duyurular?kategori=Ma%C3%A7%20%26%20Etkinlik" class="yp-section-link">
+      Tüm Etkinlikler <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+
+  <% if (upcomingEvents && upcomingEvents.length > 0) { %>
+    <div class="row g-4">
+      <% upcomingEvents.forEach(function(ev) { %>
+        <div class="col-md-6 col-lg-4">
+          <article class="yp-card yp-card-hover overflow-hidden h-100 d-flex flex-column">
+            <div class="yp-cover-wrap">
+              <img src="<%= ev.ImageUrl || '/images/haber_imaj/derbi-etkinlik.svg' %>" alt="<%= ev.Title %>" class="yp-cover-img">
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="small fw-semibold mb-2" style="color: var(--yp-gold);">
+                <i class="bi bi-calendar-event me-1"></i>
+                <%= ev.EventDate ? helpers.formatDateTR(ev.EventDate, true) : helpers.formatDateTR(ev.CreatedAt) %>
+              </div>
+              <h3 class="h6 mb-2">
+                <a href="/duyuru/<%= ev.Slug %>" class="text-decoration-none text-dark stretched-link">
+                  <%= ev.Title %>
+                </a>
+              </h3>
+              <p class="text-secondary small mb-0 flex-grow-1">
+                <%= ev.Content.length > 110 ? ev.Content.slice(0, 110) + '…' : ev.Content %>
+              </p>
+            </div>
+          </article>
+        </div>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="yp-card p-4 text-muted small">Yaklaşan etkinlik bulunmuyor.</div>
+  <% } %>
+</section>
+
+<!-- Son Duyurular ve Soru-Cevap -->
+<div class="row g-4 mb-5 pb-2">
+  <div class="col-lg-7">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <div class="yp-eyebrow">Bilgilendirme</div>
+        <h2 class="h4 yp-section-title mb-0">Son Duyurular</h2>
+      </div>
+      <a href="/duyurular" class="yp-section-link">
+        Tümü <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="yp-card overflow-hidden">
+      <% latestAnnouncements.forEach(function(ann) { %>
+        <% const badge = helpers.getCategoryBadge(ann.Category); %>
+        <div class="yp-list-row">
+          <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+            <span class="badge border <%= badge.bg %>"><i class="bi <%= badge.icon %> me-1"></i><%= ann.Category %></span>
+            <small class="text-muted"><%= helpers.formatShortDateTR(ann.CreatedAt) %></small>
+          </div>
+          <h3 class="h6 fw-semibold mb-1">
+            <a href="/duyuru/<%= ann.Slug %>" class="text-decoration-none text-dark stretched-link">
+              <%= ann.Title %>
+            </a>
+          </h3>
+          <p class="small text-secondary mb-0">
+            <%= ann.Content.length > 120 ? ann.Content.slice(0, 120) + '…' : ann.Content %>
+          </p>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <div class="yp-eyebrow">Topluluk</div>
+        <h2 class="h4 yp-section-title mb-0">Soru &amp; Cevap</h2>
+      </div>
+      <a href="/soru-cevap" class="yp-section-link">
+        Foruma Git <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="yp-card overflow-hidden">
+      <% if (recentQuestions && recentQuestions.length > 0) { %>
+        <% recentQuestions.forEach(function(q) { %>
+          <% const hasOfficial = q.answers && q.answers.some(a => a.IsOfficial); %>
+          <div class="yp-list-row">
+            <h3 class="h6 fw-semibold mb-2">
+              <a href="/soru/<%= q.Slug %>" class="text-decoration-none text-dark stretched-link">
+                <%= q.Title %>
+              </a>
+            </h3>
+            <div class="d-flex justify-content-between align-items-center small text-muted">
+              <span>
+                <i class="bi bi-chat-left-text me-1"></i><%= q.answers ? q.answers.length : 0 %> yanıt
+              </span>
+              <% if (hasOfficial) { %>
+                <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle">
+                  <i class="bi bi-patch-check-fill me-1"></i>Resmi Yanıtlı
+                </span>
+              <% } else { %>
+                <span><%= helpers.formatShortDateTR(q.CreatedAt) %></span>
+              <% } %>
+            </div>
+          </div>
+        <% }); %>
+      <% } else { %>
+        <div class="p-4 text-muted small">Henüz onaylanmış soru bulunmuyor.</div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<!-- Galeri Önizleme -->
+<section>
+  <div class="d-flex justify-content-between align-items-end mb-4">
+    <div>
+      <div class="yp-eyebrow">Kareler</div>
+      <h2 class="h4 yp-section-title mb-0">Fotoğraf Galerisi</h2>
+    </div>
+    <a href="/galeri" class="yp-section-link">
+      Tüm Albümler <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+  <div class="row g-4">
+    <% albums.forEach(function(album) { %>
+      <% const cover = (album.photos && album.photos[0]) ? album.photos[0].ImagePath : '/images/foto_galeri/oda-1.svg'; %>
+      <div class="col-sm-6 col-lg-3">
+        <article class="yp-card yp-card-hover overflow-hidden h-100">
+          <div class="yp-cover-wrap">
+            <img src="<%= cover %>" alt="<%= album.Title %>" class="yp-cover-img" style="height: 160px;">
+          </div>
+          <div class="p-3 px-4 pb-4">
+            <h3 class="h6 mb-1 mt-1">
+              <a href="/galeri/<%= album.Slug %>" class="text-decoration-none text-dark stretched-link">
+                <%= album.Title %>
+              </a>
+            </h3>
+            <p class="small text-secondary mb-0">
+              <%= album.Description ? (album.Description.length > 65 ? album.Description.slice(0, 65) + '…' : album.Description) : '' %>
+            </p>
+          </div>
+        </article>
+      </div>
+    <% }); %>
+  </div>
+</section>

@@ -1,0 +1,113 @@
+<div class="row g-4">
+  <div class="col-lg-3">
+    <%- include('../partials/adminSidebar') %>
+  </div>
+
+  <div class="col-lg-9">
+    <div class="yp-card p-4 mb-4">
+      <h1 class="h4 fw-bold mb-3">
+        <i class="bi bi-egg-fried text-warning me-2"></i>
+        <%= editItem ? 'Yemek Menüsünü Düzenle' : 'Yeni Yemek Menüsü Ekle' %>
+      </h1>
+
+      <form action="<%= editItem ? '/yonetim/yemekler/' + editItem.Id + '/guncelle' : '/yonetim/yemekler' %>" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <label for="menuDate" class="form-label fw-semibold small">Tarih</label>
+            <input type="date" class="form-control" id="menuDate" name="menuDate" value="<%= editItem ? editItem.MenuDate : todayStr %>" required>
+          </div>
+          <div class="col-md-4">
+            <label for="mealType" class="form-label fw-semibold small">Öğün</label>
+            <select class="form-select" id="mealType" name="mealType" required>
+              <option value="Kahvaltı" <%= editItem && editItem.MealType === 'Kahvaltı' ? 'selected' : '' %>>Kahvaltı</option>
+              <option value="Akşam Yemeği" <%= !editItem || editItem.MealType === 'Akşam Yemeği' ? 'selected' : '' %>>Akşam Yemeği</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="calories" class="form-label fw-semibold small">Kalori (kcal)</label>
+            <input type="number" class="form-control" id="calories" name="calories" min="0" value="<%= editItem ? editItem.Calories : 850 %>" required>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label for="soup" class="form-label fw-semibold small">Çorba</label>
+            <input type="text" class="form-control" id="soup" name="soup" value="<%= editItem ? editItem.Soup : '' %>" placeholder="Örn: Mercimek Çorbası" required>
+          </div>
+          <div class="col-md-6">
+            <label for="mainDish" class="form-label fw-semibold small">Ana Yemek / Çeşit</label>
+            <input type="text" class="form-control" id="mainDish" name="mainDish" value="<%= editItem ? editItem.MainDish : '' %>" placeholder="Örn: Izgara Tavuk" required>
+          </div>
+          <div class="col-md-6">
+            <label for="sideDish" class="form-label fw-semibold small">Yardımcı Yemek / Eşlikçi</label>
+            <input type="text" class="form-control" id="sideDish" name="sideDish" value="<%= editItem ? editItem.SideDish : '' %>" placeholder="Örn: Pirinç Pilavı" required>
+          </div>
+          <div class="col-md-6">
+            <label for="dessertOrFruit" class="form-label fw-semibold small">Tatlı / Meyve / İçecek</label>
+            <input type="text" class="form-control" id="dessertOrFruit" name="dessertOrFruit" value="<%= editItem ? editItem.DessertOrFruit : '' %>" placeholder="Örn: Sütlaç &amp; Salata" required>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-warning fw-semibold rounded-pill px-4">
+            <i class="bi bi-check2-circle me-1"></i><%= editItem ? 'Menüyü Güncelle' : 'Menüyü Kaydet' %>
+          </button>
+          <% if (editItem) { %>
+            <a href="/yonetim/yemekler" class="btn btn-outline-secondary rounded-pill px-4">İptal</a>
+          <% } %>
+        </div>
+      </form>
+    </div>
+
+    <div class="yp-card p-4">
+      <h2 class="h5 fw-bold mb-3">Kayıtlı Yemek Menüleri (<%= meals.length %>)</h2>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle small">
+          <thead class="table-light">
+            <tr>
+              <th>Tarih</th>
+              <th>Öğün</th>
+              <th>İçerik</th>
+              <th>Kalori</th>
+              <th class="text-end">İşlemler</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% meals.forEach(function(m) { %>
+              <tr>
+                <td class="fw-semibold"><%= m.MenuDate %></td>
+                <td>
+                  <span class="badge <%= m.MealType === 'Kahvaltı' ? 'bg-warning-subtle text-warning-emphasis' : 'bg-primary-subtle text-primary-emphasis' %>">
+                    <%= m.MealType %>
+                  </span>
+                </td>
+                <td>
+                  <div><strong><%= m.MainDish %></strong></div>
+                  <div class="text-muted"><%= m.Soup %> • <%= m.SideDish %> • <%= m.DessertOrFruit %></div>
+                </td>
+                <td><%= m.Calories %> kcal</td>
+                <td class="text-end">
+                  <div class="d-inline-flex gap-1">
+                    <a href="/yonetim/yemekler?duzenle=<%= m.Id %>" class="btn btn-sm btn-outline-primary" title="Düzenle">
+                      <i class="bi bi-pencil"></i>
+                    </a>
+                    <% if (currentUser.RoleName === 'Admin') { %>
+                      <form action="/yonetim/yemekler/<%= m.Id %>/sil" method="POST" onsubmit="return confirm('Bu menü kaydını silmek istediğinize emin misiniz?');">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Sil">
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </form>
+                    <% } %>
+                  </div>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<footer class="yp-footer pt-5 mt-5">
+  <div class="container pt-2">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <a href="/" class="yp-brand d-inline-flex align-items-center gap-2 mb-3">
+          <span class="yp-brand-mark"><i class="bi bi-buildings-fill"></i></span>
+          <span class="yp-brand-name">Yurt<em>Portal</em></span>
+        </a>
+        <p class="mb-0" style="max-width: 340px; line-height: 1.75;">
+          Öğrenci yurdunun günlük yaşamını tek bir yerde toplayan kurumsal bilgi portalı: yemek menüleri, duyurular, galeri ve soru-cevap merkezi.
+        </p>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <div class="yp-footer-title">Bölümler</div>
+        <ul class="list-unstyled yp-footer-links mb-0">
+          <li><a href="/duyurular">Duyurular</a></li>
+          <li><a href="/yemek-programi">Yemek Programı</a></li>
+          <li><a href="/galeri">Fotoğraf Galerisi</a></li>
+          <li><a href="/soru-cevap">Soru-Cevap</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <div class="yp-footer-title">Portal</div>
+        <ul class="list-unstyled yp-footer-links mb-0">
+          <li><a href="/giris">Giriş Yap</a></li>
+          <li><a href="/kayit">Öğrenci Kaydı</a></li>
+          <li><a href="/site-haritasi">Site Haritası</a></li>
+          <li><a href="/sitemap.xml" target="_blank">XML Sitemap</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="yp-footer-title">Canlı İstatistikler</div>
+        <div class="row g-2">
+          <div class="col-4">
+            <div class="yp-stat-chip h-100" title="IP adresine göre tekil toplam ziyaretçi sayısı">
+              <div class="yp-stat-chip-value"><%= totalVisitors %></div>
+              <div class="yp-stat-chip-label">Ziyaretçi</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="yp-stat-chip h-100" title="Bugün ziyaret eden tekil IP sayısı">
+              <div class="yp-stat-chip-value"><%= todayVisitors %></div>
+              <div class="yp-stat-chip-label">Bugün</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="yp-stat-chip h-100" title="Şu anda giriş yapmış aktif kullanıcı sayısı">
+              <div class="yp-stat-chip-value">
+                <span class="yp-pulse-dot"></span>
+                <span id="footerOnlineCount"><%= onlineCount %></span>
+              </div>
+              <div class="yp-stat-chip-label">Çevrimiçi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="yp-footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 py-4 mt-5">
+      <span>&copy; <%= new Date().getFullYear() %> YurtPortal · Öğrenci Yurdu Yaşam ve Yönetim Portalı</span>
+      <span><i class="bi bi-shield-check me-1" style="color: var(--yp-gold-bright);"></i>CSRF korumalı · IP tabanlı tekil sayaç · Canlı Socket.io</span>
+    </div>
+  </div>
+</footer>

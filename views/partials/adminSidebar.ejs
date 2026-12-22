@@ -1,0 +1,48 @@
+<%
+  const sideInitials = currentUser && currentUser.FullName
+    ? currentUser.FullName.replace(/\(.*?\)/g, '').replace(/^(Dr|Prof|Doç)\.?\s+/i, '').trim().split(/\s+/).slice(0, 2).map(function (p) { return p.charAt(0); }).join('').toLocaleUpperCase('tr-TR')
+    : '';
+%>
+<div class="yp-admin-side mb-4">
+  <div class="yp-admin-user">
+    <span class="yp-avatar"><%= sideInitials %></span>
+    <div class="min-w-0" style="min-width: 0;">
+      <div class="fw-semibold text-white text-truncate" style="font-size: 0.92rem;"><%= currentUser.FullName %></div>
+      <div class="small" style="color: var(--yp-gold-bright);"><i class="bi bi-shield-fill-check me-1"></i><%= currentUser.RoleName %></div>
+    </div>
+  </div>
+
+  <div class="yp-admin-label">İçerik</div>
+  <nav class="nav flex-column yp-admin-nav gap-1">
+    <a class="nav-link <%= adminTab === 'dashboard' ? 'active' : '' %>" href="/yonetim">
+      <i class="bi bi-grid-1x2"></i> Genel Bakış
+    </a>
+    <a class="nav-link <%= adminTab === 'announcements' ? 'active' : '' %>" href="/yonetim/duyurular">
+      <i class="bi bi-megaphone"></i> Duyurular &amp; Etkinlikler
+    </a>
+    <a class="nav-link <%= adminTab === 'meals' ? 'active' : '' %>" href="/yonetim/yemekler">
+      <i class="bi bi-egg-fried"></i> Yemek Programı
+    </a>
+    <a class="nav-link <%= adminTab === 'qa' ? 'active' : '' %>" href="/yonetim/sorular">
+      <i class="bi bi-chat-square-text"></i> Soru-Cevap
+    </a>
+  </nav>
+
+  <% if (currentUser.RoleName === 'Admin') { %>
+    <div class="yp-admin-label mt-3">Yönetim</div>
+    <nav class="nav flex-column yp-admin-nav gap-1">
+      <a class="nav-link <%= adminTab === 'gallery' ? 'active' : '' %>" href="/yonetim/galeri">
+        <i class="bi bi-images"></i> Galeri &amp; Fotoğraflar
+      </a>
+      <a class="nav-link <%= adminTab === 'users' ? 'active' : '' %>" href="/yonetim/kullanicilar">
+        <i class="bi bi-people"></i> Kullanıcılar &amp; Roller
+      </a>
+    </nav>
+  <% } %>
+
+  <div class="mt-3 pt-3" style="border-top: 1px solid rgba(255,255,255,0.1);">
+    <a class="nav-link d-flex align-items-center gap-2 small px-2" href="/" style="color: rgba(255,255,255,0.6);">
+      <i class="bi bi-box-arrow-up-left"></i> Siteye Dön
+    </a>
+  </div>
+</div>

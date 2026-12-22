@@ -1,0 +1,73 @@
+<div class="row justify-content-center">
+  <div class="col-xl-10">
+    <div class="yp-auth">
+      <aside class="yp-auth-aside d-none d-lg-flex">
+        <div>
+          <span class="yp-hero-eyebrow mb-4">YurtPortal</span>
+          <h2 class="mt-3 mb-4">Yurt yaşamına<br><em>güvenle</em> bağlanın.</h2>
+          <p style="color: rgba(255,255,255,0.65); max-width: 340px;">
+            Tek bir hesapla menüleri takip edin, duyurulardan anında haberdar olun ve yönetime doğrudan soru sorun.
+          </p>
+        </div>
+        <div class="d-grid gap-3 mt-5">
+          <div class="yp-auth-feature">
+            <i class="bi bi-shield-lock"></i>
+            <div><strong>Güvenli Oturum</strong>CSRF korumalı formlar ve şifrelenmiş parolalar</div>
+          </div>
+          <div class="yp-auth-feature">
+            <i class="bi bi-broadcast"></i>
+            <div><strong>Canlı Bildirim</strong>Çevrimiçi üye sayısı anlık olarak güncellenir</div>
+          </div>
+          <div class="yp-auth-feature">
+            <i class="bi bi-patch-check"></i>
+            <div><strong>Resmi Yanıtlar</strong>Yurt idaresinden doğrulanmış bilgiler</div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="yp-auth-body">
+        <div class="mb-4">
+          <div class="yp-eyebrow">Hoş Geldiniz</div>
+          <h1 class="yp-auth-title mb-1">Portala Giriş Yap</h1>
+          <p class="text-muted small mb-0">Öğrenci, personel veya yönetici hesabınızla oturum açın.</p>
+        </div>
+
+        <form action="/giris" method="POST">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="next" value="<%= nextUrl || '/' %>">
+
+          <div class="mb-3">
+            <label for="email" class="form-label">E-posta Adresi</label>
+            <div class="yp-input-icon">
+              <i class="bi bi-envelope"></i>
+              <input type="email" class="form-control" id="email" name="email" placeholder="ornek@yurtportal.edu.tr" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label">Şifre</label>
+            <div class="yp-input-icon">
+              <i class="bi bi-lock"></i>
+              <input type="password" class="form-control" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg w-100">
+            Giriş Yap <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </form>
+
+        <div class="yp-demo-box mt-4">
+          <div class="fw-semibold text-dark mb-2"><i class="bi bi-key me-1" style="color: var(--yp-gold);"></i>Demo Hesaplar</div>
+          <div class="yp-demo-row"><span class="text-muted">Admin</span><span><code>admin@yurtportal.edu.tr</code> · <code>Admin123!</code></span></div>
+          <div class="yp-demo-row"><span class="text-muted">Personel</span><span><code>personel@yurtportal.edu.tr</code> · <code>Personel123!</code></span></div>
+          <div class="yp-demo-row"><span class="text-muted">Öğrenci</span><span><code>ogrenci@yurtportal.edu.tr</code> · <code>Ogrenci123!</code></span></div>
+        </div>
+
+        <p class="text-center small text-muted mt-4 mb-0">
+          Hesabınız yok mu? <a href="/kayit" class="fw-semibold text-decoration-none">Öğrenci kaydı oluşturun</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+node_modules/
+.env
+.vs/
+.DS_Store
+*.log
+public/uploads/gallery/user-*
+public/uploads/announcements/user-*

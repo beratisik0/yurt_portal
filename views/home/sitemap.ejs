@@ -1,0 +1,66 @@
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+  <div>
+    <h1 class="h3 yp-section-title mb-1">Site Haritası</h1>
+    <p class="text-muted small mb-0">Portalımızdaki tüm sayfalar ve dinamik içerik bağlantıları</p>
+  </div>
+  <a href="/sitemap.xml" target="_blank" class="btn btn-outline-secondary btn-sm px-3">
+    XML Sitemap Görüntüle
+  </a>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6 col-lg-3">
+    <div class="yp-card p-4 h-100">
+      <h2 class="h6 fw-bold mb-3">Ana Bölümler</h2>
+      <ul class="list-unstyled d-grid gap-2 mb-0 small">
+        <li><a href="/" class="text-decoration-none">Ana Sayfa</a></li>
+        <li><a href="/duyurular" class="text-decoration-none">Duyurular ve Etkinlikler</a></li>
+        <li><a href="/yemek-programi" class="text-decoration-none">Yemek Programı</a></li>
+        <li><a href="/galeri" class="text-decoration-none">Resim Galerisi</a></li>
+        <li><a href="/soru-cevap" class="text-decoration-none">Soru - Cevap Forumu</a></li>
+        <li><a href="/giris" class="text-decoration-none">Giriş Yap</a></li>
+        <li><a href="/kayit" class="text-decoration-none">Öğrenci Kayıt</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-lg-3">
+    <div class="yp-card p-4 h-100">
+      <h2 class="h6 fw-bold mb-3">Duyurular (<%= announcements.length %>)</h2>
+      <ul class="list-unstyled d-grid gap-2 mb-0 small">
+        <% announcements.forEach(function(a) { %>
+          <li>
+            <a href="/duyuru/<%= a.Slug %>" class="text-decoration-none text-dark"><%= a.Title %></a>
+            <div class="text-muted" style="font-size: 0.75rem;"><%= a.Category %></div>
+          </li>
+        <% }); %>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-lg-3">
+    <div class="yp-card p-4 h-100">
+      <h2 class="h6 fw-bold mb-3">Galeri Albümleri (<%= albums.length %>)</h2>
+      <ul class="list-unstyled d-grid gap-2 mb-0 small">
+        <% albums.forEach(function(al) { %>
+          <li>
+            <a href="/galeri/<%= al.Slug %>" class="text-decoration-none text-dark"><%= al.Title %></a>
+          </li>
+        <% }); %>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-lg-3">
+    <div class="yp-card p-4 h-100">
+      <h2 class="h6 fw-bold mb-3">Soru - Cevap (<%= questions.length %>)</h2>
+      <ul class="list-unstyled d-grid gap-2 mb-0 small">
+        <% questions.forEach(function(q) { %>
+          <li>
+            <a href="/soru/<%= q.Slug %>" class="text-decoration-none text-dark"><%= q.Title %></a>
+          </li>
+        <% }); %>
+      </ul>
+    </div>
+  </div>
+</div>

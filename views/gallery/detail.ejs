@@ -1,0 +1,105 @@
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb small">
+    <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+    <li class="breadcrumb-item"><a href="/galeri">Resim Galerisi</a></li>
+    <li class="breadcrumb-item active" aria-current="page"><%= album.Title %></li>
+  </ol>
+</nav>
+
+<div class="yp-card p-4 mb-4">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+    <div>
+      <div class="yp-eyebrow">Fotoğraf Albümü</div>
+      <h1 class="h3 yp-section-title mb-1"><%= album.Title %></h1>
+      <p class="text-muted mb-0"><%= album.Description || '' %></p>
+    </div>
+    <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2 rounded-pill">
+      <i class="bi bi-images me-1"></i><%= album.photos ? album.photos.length : 0 %> Fotoğraf • Büyütmek için tıklayın
+    </span>
+  </div>
+</div>
+
+<% if (album.photos && album.photos.length > 0) { %>
+  <div class="row g-4">
+    <% album.photos.forEach(function(photo, index) { %>
+      <div class="col-sm-6 col-lg-4">
+        <div
+          class="yp-card yp-card-hover yp-gallery-card overflow-hidden h-100"
+          role="button"
+          tabindex="0"
+          data-lightbox-index="<%= index %>"
+          data-lightbox-src="<%= photo.ImagePath %>"
+          data-lightbox-title="<%= photo.Title %>"
+        >
+          <div class="yp-gallery-frame">
+            <img src="<%= photo.ImagePath %>" alt="<%= photo.Title %>" class="yp-gallery-img" loading="lazy">
+            <div class="yp-gallery-overlay">
+              <span class="yp-gallery-zoom-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+          </div>
+          <div class="p-3">
+            <div class="fw-semibold text-dark small mb-1"><%= photo.Title %></div>
+            <div class="text-muted" style="font-size: 0.76rem;">
+              <i class="bi bi-zoom-in me-1"></i>Büyüt ve kaydır (<%= index + 1 %>/<%= album.photos.length %>)
+            </div>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+<% } else { %>
+  <div class="yp-card p-5 text-center text-muted">
+    Bu albümde henüz fotoğraf bulunmuyor.
+  </div>
+<% } %>
+
+<!-- Gelişmiş Animasyonlu Lightbox Modal -->
+<div class="modal fade yp-lightbox-modal" id="galleryLightboxModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content text-white border-0 rounded-0" style="background: rgba(11, 20, 38, 0.96); backdrop-filter: blur(12px);">
+      <div class="modal-header border-bottom border-white border-opacity-10 py-3 px-4">
+        <div class="min-w-0">
+          <h5 class="modal-title mb-0 fw-semibold text-truncate" id="lightboxTitle">Fotoğraf</h5>
+          <small class="text-white-50" id="lightboxCounter"></small>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" id="lightboxZoomBtn" class="btn btn-sm btn-outline-light rounded-pill px-3" title="Yakınlaştır / Uzaklaştır">
+            <i class="bi bi-zoom-in"></i>
+          </button>
+          <button type="button" class="btn-close btn-close-white ms-1" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+      </div>
+
+      <div class="modal-body d-flex flex-column justify-content-between p-0 overflow-hidden">
+        <div id="lightboxStage" class="flex-grow-1 d-flex align-items-center justify-content-center position-relative px-3 px-md-5 py-3 overflow-hidden">
+          <button type="button" id="lightboxPrevBtn" class="yp-lb-nav yp-lb-prev" title="Önceki (←)">
+            <i class="bi bi-chevron-left fs-4"></i>
+          </button>
+
+          <img id="lightboxImage" src="" alt="" class="yp-lb-img rounded-3 shadow-lg">
+
+          <button type="button" id="lightboxNextBtn" class="yp-lb-nav yp-lb-next" title="Sonraki (→)">
+            <i class="bi bi-chevron-right fs-4"></i>
+          </button>
+        </div>
+
+        <% if (album.photos && album.photos.length > 1) { %>
+          <div class="yp-lb-thumbs border-top border-white border-opacity-10 py-2 px-3">
+            <div class="d-flex justify-content-center gap-2 overflow-auto py-1" id="lightboxThumbStrip">
+              <% album.photos.forEach(function(photo, index) { %>
+                <button
+                  type="button"
+                  class="yp-lb-thumb-btn"
+                  data-lb-thumb="<%= index %>"
+                  title="<%= photo.Title %>"
+                >
+                  <img src="<%= photo.ImagePath %>" alt="<%= photo.Title %>">
+                </button>
+              <% }); %>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
